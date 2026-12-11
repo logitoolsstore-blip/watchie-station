@@ -68,7 +68,7 @@ Open `test.html` (or tap the pink "Desktop test lab" button on the shop when it'
 
 Nobody can sign up on the website. The only way in is an account the owner gives you.
 
-- The **owner account** is set in `users.js` (the "back end"). Username: `kokmeng`. It starts with a temporary password (given to you privately in the Claude chat, never written in this repository). On the first login the back office makes you choose your own strong password, and the temporary one stops working.
+- The **owner account** is set in `users.js` (the "back end"). Username: `watchiestation`, with the password you chose (it is stored only as a hash, never written in this repository). You can change it later in Back office › Settings › Team.
 - To add staff, log in as owner and go to **Settings > Team > Create a new account**. Type a name and username, tap **Generate** for a password (or type one), pick the role, then **Create account**. Send the username and password to the staff member. They choose their own password at their first login.
 - Staff can't see costs, profit or settings.
 - Forgot the owner password? Ask Claude for a new `users.js` (it bumps `rev`), upload it, and log in with the new temporary password.
