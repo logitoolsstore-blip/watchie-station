@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Watchie Station test lab</title>
+<meta name="claude:search" content="A desktop testing page that shows a shop website and its back office side by side inside phone-sized frames, with a toolbar to pick a phone size, switch language, reset demo data, skip the login and reload. Place an order in the shop frame and watch it appear in the back office frame.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a calm workbench for checking the shop on a laptop
+   IDEA a phone test bench: two handsets side by side under one control strip
+   PICTURE the two phone frames themselves, live
+   COLOUR light grey bench, near-black handsets, pink for the active choice
+   TYPE Kantumruy Pro
+   LAYOUT toolbar on top; phones side by side; stack when the window is narrow */
+:root{color-scheme:light dark;--bg:light-dark(#ececea,#0b0b0c);--ink:light-dark(#111,#f3f3f3);--mute:light-dark(#666,#a3a3a3);--card:light-dark(#fff,#18181a);--line:light-dark(#dcdcd9,#2b2b2e);--pink:#c94f72}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Kantumruy Pro",system-ui,sans-serif}
+button,select{font:inherit;color:inherit}
+.bar{position:sticky;top:0;z-index:2;background:var(--card);border-bottom:1px solid var(--line);padding:10px max(16px,3vw);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar h1{font-size:18px;margin:0 12px 0 0;white-space:nowrap}
+.grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.grp>span{font-size:13px;color:var(--mute)}
+.seg{display:flex;background:var(--bg);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;height:34px;padding:0 12px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.b{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:13px;white-space:nowrap}
+.b.pk{background:var(--pink);border-color:var(--pink);color:#fff}
+label.ck{display:flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}
+label.ck input{width:18px;height:18px;accent-color:var(--pink)}
+.bench{display:flex;gap:clamp(20px,4vw,56px);justify-content:center;align-items:flex-start;padding:24px 16px 40px;flex-wrap:wrap}
+.dev{display:flex;flex-direction:column;align-items:center;gap:10px}
+.dev h2{font-size:15px;margin:0;display:flex;gap:8px;align-items:center}
+.dev h2 small{color:var(--mute);font-weight:400}
+.phone{background:#111;border-radius:44px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.18);position:relative}
+.phone::before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:90px;height:24px;background:#111;border-radius:14px;z-index:1}
+body.island .phone::before{top:23px;width:124px;height:36px;border-radius:20px}
+.phone::after{content:"";display:none;position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:rgba(0,0,0,.75);z-index:1;pointer-events:none}
+body.homebar .phone::after{display:block}body.desk .phone::after{display:none!important}
+body.island .phone{border-radius:56px}body.island .phone iframe{border-radius:46px}
+.phone iframe{display:block;border:0;border-radius:32px;background:#fff}
+body.desk .phone{background:none;padding:0;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.12)}body.desk .phone::before{display:none}body.desk .phone iframe{border-radius:12px}body.desk .bench{padding-top:12px}
+.tips{max-width:900px;margin:0 auto 40px;padding:0 16px;color:var(--mute);font-size:14px}
+.tips b{color:var(--ink)}
+.home{max-width:1000px;margin:0 auto;padding:28px 16px 48px}
+.home h2{font-size:26px;margin:0 0 4px}.home>p{color:var(--mute);margin:0 0 20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;cursor:pointer;min-height:150px}
+.tile:hover{border-color:var(--pink);box-shadow:0 6px 20px rgba(201,79,114,.15)}
+.tile .ic{font-size:30px;line-height:1}.tile b{font-size:17px}.tile small{color:var(--mute);font-size:13px;line-height:1.5}
+.tile.pk{background:var(--pink);border-color:var(--pink);color:#fff}.tile.pk small{color:#ffe3ec}
+.home .note{margin-top:22px;color:var(--mute);font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:8px 16px;border-radius:999px;display:none}
+.toast.on{display:block}
+</style>
+</head>
+<body>
+<div class="bar">
+  <h1>Watchie Station · Test lab</h1>
+  <div class="grp"><span>Phone</span><div class="seg" id="dev"></div></div>
+  <div class="grp"><span>Language</span><div class="seg" id="lang"><button data-l="km" aria-pressed="true">ខ្មែរ</button><button data-l="en" aria-pressed="false">EN</button></div></div>
+  <div class="grp"><span>Show</span><div class="seg" id="show"><button data-s="home" aria-pressed="false">🏠 Home</button><button data-s="both" aria-pressed="true">Both</button><button data-s="shop" aria-pressed="false">Shop</button><button data-s="admin" aria-pressed="false">Back office</button><button data-s="desk" aria-pressed="false">Back office on desktop</button></div></div>
+  <label class="ck"><input type="checkbox" id="skip" checked>Skip login (owner)</label>
+  <button class="b" id="reload">Reload</button>
+  <button class="b pk" id="reset">Reset demo data</button>
+</div>
+<div class="home" id="home">
+  <h2>Watchie Station test home</h2>
+  <p>Pick what you want to test. Everything uses the same demo data in this browser.</p>
+  <div class="tiles">
+    <button class="tile pk" data-s="both"><span class="ic">📱📱</span><b>Shop + back office side by side</b><small>Order in the shop, then confirm it in the back office next to it.</small></button>
+    <button class="tile" data-s="shop"><span class="ic">🛍️</span><b>Shop on a phone</b><small>What customers see: hidden prices, gift wrap, chat on Telegram.</small></button>
+    <button class="tile" data-s="desk"><span class="ic">🖥️</span><b>Back office on desktop</b><small>Orders, invoices, packing, VET labels, POS receipts, purchases.</small></button>
+    <button class="tile" data-s="admin"><span class="ic">📲</span><b>Back office on a phone</b><small>For issuing an invoice quickly from your phone.</small></button>
+    <button class="tile" data-open="index.html"><span class="ic">↗</span><b>Open shop full page</b><small>The customer website on its own, full size.</small></button>
+    <button class="tile" data-open="admin.html"><span class="ic">↗</span><b>Open back office full page</b><small>Team login with username and password. No sign-up: log in with the owner account, then create staff in Settings › Team.</small></button>
+    <button class="tile" id="reset2"><span class="ic">↺</span><b>Reset demo data</b><small>Start fresh with sample watches, orders and your ABA KHQR.</small></button>
+  </div>
+  <p class="note">Tip: the 🏠 Home button at the top brings you back here.</p>
+</div>
+<div class="bench" id="bench">
+  <div class="dev" id="dShop"><h2>Shop <small>customer view</small><button class="b" data-open="index.html">Open full page</button></h2><div class="phone"><iframe id="fShop" title="Shop" src="index.html"></iframe></div></div>
+  <div class="dev" id="dAdmin"><h2>Back office <small>team view</small><button class="b" data-open="admin.html">Open full page</button></h2><div class="phone"><iframe id="fAdmin" title="Back office" src="admin.html"></iframe></div></div>
+</div>
+<div class="tips"><b>Try this:</b> in the shop, open a watch, switch on gift wrap, add a note and an add-on, then Order and fill in a name and phone. The order appears in the back office as pink "រង់ចាំបញ្ជាក់". Confirm it to issue the invoice. Change a price or hide prices in Settings ⚙ and the shop updates. Both phones share the same demo data in this browser.</div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const D=[["Android 360",360,780,"",0,0],["iPhone SE",375,667,"",20,0],["iPhone 15/16",393,852,"island",59,34],["iPhone Pro (newest)",402,874,"island",62,34],["iPhone Pro Max (newest)",440,956,"island",62,34],["Galaxy 412",412,900,"",0,0]];
+const $=id=>document.getElementById(id);
+let st={d:2,l:"km",s:"home",skip:true};try{Object.assign(st,JSON.parse(localStorage.getItem("ws-testlab"))||{})}catch(e){}
+st.s="home";
+const keep=()=>{try{localStorage.setItem("ws-testlab",JSON.stringify(st))}catch(e){}};
+function toast(m){$("toast").textContent=m;$("toast").classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>$("toast").classList.remove("on"),1600)}
+function size(){if(!D[st.d])st.d=2;const[,w,h,kind]=D[st.d];document.body.classList.toggle("island",kind==="island");document.body.classList.toggle("homebar",!!D[st.d][5]);const avail=window.innerHeight-170;const hh=Math.max(560,Math.min(h,avail));["fShop","fAdmin"].forEach(id=>{$(id).style.width=w+"px";$(id).style.height=hh+"px"});
+  const dk=st.s==="desk";document.body.classList.toggle("desk",dk);if(dk){$("fAdmin").style.width=Math.min(1440,window.innerWidth-48)+"px";$("fAdmin").style.height=Math.max(600,window.innerHeight-150)+"px"}}
+function login(){try{if(st.skip)sessionStorage.setItem("ws-user",JSON.stringify({name:"Owner",role:"owner",user:"owner"}));else sessionStorage.removeItem("ws-user")}catch(e){}}
+function lang(){try{localStorage.setItem("ws-lang",st.l)}catch(e){}}
+const saQ=()=>{const d=D[st.d]||D[2];return st.s==="desk"?"":(d[4]||d[5]?`?sa=${d[4]},${d[5]}`:"")};
+function reload(){login();lang();$("fShop").src="index.html"+saQ()+($("fShop").dataset.h||"");$("fAdmin").src="admin.html"+saQ()}
+function ui(){
+  $("dev").innerHTML=D.map((d,i)=>`<button data-d="${i}" aria-pressed="${i===st.d}">${d[0]}</button>`).join("");
+  document.querySelectorAll("#lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===st.l));
+  document.querySelectorAll("#show button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===st.s));
+  const hm=st.s==="home";$("home").hidden=!hm;$("bench").hidden=hm;document.querySelector(".tips").hidden=hm;
+  $("dShop").hidden=st.s==="admin"||st.s==="desk";$("dAdmin").hidden=st.s==="shop";$("skip").checked=st.skip;size()}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.d){st.d=+b.dataset.d;keep();ui();reload();return}
+  if(b.dataset.l){st.l=b.dataset.l;keep();ui();reload();return}
+  if(b.dataset.s){const was=st.s==="desk";st.s=b.dataset.s;keep();ui();if(was!==(st.s==="desk"))reload();scrollTo(0,0);return}
+  if(b.dataset.open){login();lang();try{if(b.dataset.open==="index.html")sessionStorage.setItem("ws-shop","1")}catch(x){}location.href=b.dataset.open;return}
+  if(b.id==="reload"){reload();toast("Reloaded");return}
+  if(b.id==="reset"||b.id==="reset2"){try{localStorage.setItem(WS.KEY,JSON.stringify(WS.seed()));localStorage.removeItem("ws-me")}catch(x){}reload();toast("Demo data reset");return}
+});
+$("skip").addEventListener("change",e=>{st.skip=e.target.checked;keep();reload()});
+window.addEventListener("resize",size);
+login();lang();ui();reload();
+}
+</script>
+<script src="data.js"></script>
+</body>
+</html>
