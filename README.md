@@ -8,6 +8,9 @@ Plain HTML and JavaScript, no build step:
 | `admin.html` | The back office: orders, invoices, stock, purchases, buyers, settings | You and your team (username and password) |
 | `data.js` | Shared data, drawings and website layout used by both pages | Both |
 | `ui.js` | The shared dropdown design used on every page | Both |
+| `config.js` | Your Supabase Project URL and anon key (online database). Empty = this device only. |
+| `cloud.js` | Syncs the shop and back office with Supabase. |
+| `supabase-setup.sql` | Paste into the Supabase SQL Editor once to create the tables, rules and photo storage. |
 | `users.js` | The owner login (password stored only as a hash). Nobody can sign up | Back office |
 | `logo.svg`, `favicon.png`, `icon-180.png` | Your logo and phone/home-screen icons | Both |
 | `khqr.jpg` | Your ABA KHQR payment image | Back office receipts |
@@ -42,23 +45,36 @@ Then turn on Pages as in step 3 above. Next time, after changing files: `git add
 
 The preview login (`demo`) only works on the Claude preview and on your own computer. On your GitHub site it is switched off automatically, so only the owner account and the staff you create can log in.
 
-## Important: demo mode vs. real shared data
+## Online database (Supabase): share products, orders and stock everywhere
 
-Right now the pages save data **in the browser of the phone you use** (localStorage). That means:
+Without it, data lives only in the browser of each phone. With it, every customer sees the same watches and photos, and you and your staff share orders, stock and buyers from any phone or computer. Supabase's free plan is enough for a shop this size.
 
-- Orders a customer places on their own phone do **not** reach your phone yet. They still message you on Telegram, which is how you'd confirm them anyway.
-- Your team members each see their own copy of the data.
-- The login uses a username and a strong password (at least 8 characters, letters and numbers). Passwords are stored only as salted hashes, and 5 wrong tries lock the login for 1 minute. This keeps casual visitors out, but the data still sits in the browser, so it is not full security until you connect Supabase.
+**One-time setup (about 15 minutes):**
 
-GitHub Pages only hosts files; it has no database. To share data between customers, you and your team, connect a free **Supabase** project (database plus real login). This is the next step:
+1. Go to **supabase.com**, sign up, and click **New project**. Name it `watchie-station`, choose a strong database password (keep it to yourself) and the region **Southeast Asia (Singapore)**.
+2. When the project is ready, open **SQL Editor › New query**. Open `supabase-setup.sql` from this folder, change `your-email@example.com` near the bottom to your own email, paste everything into the editor and press **Run**. It should say "Success".
+3. Open **Authentication › Users › Add user › Create new user**. Enter the same email and a strong password, tick **Auto Confirm User**, and create it. This is your back office login.
+4. Open **Authentication › Sign In / Providers** and turn **off** "Allow new users to sign up", so strangers can't make accounts.
+5. Open **Project Settings › API** (or **Data API**). Copy the **Project URL** and the **anon public** key into `config.js`:
+   ```js
+   window.WS_CLOUD={ url:"https://xxxx.supabase.co", anon:"eyJhbGciOi..." };
+   ```
+   The anon key is meant to be public. The rules from step 2 decide what it can do. Never put the `service_role` key here.
+6. Upload `config.js` (and the other files) to your hosting. Open `/admin` and sign in with your **email** and password.
 
-1. Create a free project at supabase.com.
-2. Create tables `products`, `addons`, `customers`, `orders`, `purchases`, `settings`, and turn on Row Level Security. The public can read products, add-ons and settings, and insert orders with status `wait`. Only signed-in team members can read or change everything else.
-3. Create a user for each team member under **Authentication** (email and password), and replace the login screen with Supabase sign-in.
-4. In `data.js`, replace `load()` and `save()` with Supabase calls. Both pages already read and write only through `WS.load()` and `WS.save()`, so nothing else has to change.
-5. Product photos go to Supabase Storage instead of being saved inside the data.
+On your first sign-in, the products and orders already on that phone or computer are uploaded. **Sign in first from the device that has your products.** After that, every device loads the same data.
 
-The builder prompt in the Watchie Station plan describes this setup. You can paste it into Claude or Lovable, together with these three files.
+**What is protected:**
+
+- Customers can only read the shop record: products, photos and shop settings. Cost prices, buyers, orders and purchases are never sent to the shop.
+- Only emails in the `staff` table can read or change the back office data or upload photos.
+- A small dot next to the page title shows sync status: green means saved online, yellow means saving, and red means offline (it retries by itself).
+
+**Add a staff member:** Authentication › Users › Add user (their email and a password, Auto Confirm). Then run this in the SQL Editor:
+`insert into public.staff (email, name, role) values ('their-email@example.com', 'Their name', 'staff');`
+To remove someone, delete their row from the `staff` table (Table Editor) and their user under Authentication.
+
+When `config.js` is empty, the site works exactly as before, on one device only, with the logins in `users.js`.
 
 ## Testing on a laptop
 
@@ -68,7 +84,7 @@ Open `test.html` (or tap the pink "Desktop test lab" button on the shop when it'
 
 Nobody can sign up on the website. The only way in is an account the owner gives you.
 
-- The **owner account** is set in `users.js` (the "back end"). Username: `kokmeng`. It starts with a temporary password (given to you privately in the Claude chat, never written in this repository). On the first login the back office makes you choose your own strong password, and the temporary one stops working.
+- The **owner account** is set in `users.js` (the "back end"). Username: `watchiestation`, with the password you chose (it is stored only as a hash, never written in this repository). You can change it later in Back office › Settings › Team.
 - To add staff, log in as owner and go to **Settings > Team > Create a new account**. Type a name and username, tap **Generate** for a password (or type one), pick the role, then **Create account**. Send the username and password to the staff member. They choose their own password at their first login.
 - Staff can't see costs, profit or settings.
 - Forgot the owner password? Ask Claude for a new `users.js` (it bumps `rev`), upload it, and log in with the new temporary password.

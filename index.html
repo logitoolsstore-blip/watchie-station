@@ -141,8 +141,8 @@ footer a{text-decoration:none;color:var(--ink);padding:8px 0}
 .sw button{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);padding:4px;position:relative}
 .sw button i{display:block;width:100%;height:100%;border-radius:50%}
 .sw button[aria-pressed=true]{border-color:var(--ink)}
-.sw button:disabled{opacity:.35}
-.sw button:disabled::after{content:"";position:absolute;left:4px;right:4px;top:50%;height:2px;background:var(--ink);transform:rotate(-45deg)}
+.sw button.out i{opacity:.45}
+.sw button.out::after{content:"";position:absolute;left:4px;right:4px;top:50%;height:2px;background:var(--ink);transform:rotate(-45deg)}
 .swn{font-size:14px;color:var(--mute);margin-top:6px}
 .gift{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:var(--pinkbg)}
 .gift input{width:24px;height:24px;min-height:0;accent-color:#c94f72;flex:none}
@@ -330,14 +330,14 @@ section[data-sec="shop"] .chips{padding:0 0 14px;margin:0 calc(-1*max(16px,var(-
 .lbt{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .lbt::-webkit-scrollbar{display:none}
 .lbt>div{flex:0 0 100%;scroll-snap-align:center;display:grid;place-items:center;overflow:auto;padding:calc(56px + var(--sat)) 12px 12px;touch-action:pan-x pan-y pinch-zoom}
-.lbt img,.lbt svg{max-width:100%;max-height:calc(100vh - 140px);width:auto;height:auto;object-fit:contain;transition:transform .25s cubic-bezier(.2,.8,.2,1);cursor:zoom-in;border-radius:8px}
+.lbt img,.lbt svg{max-width:min(100%,1200px);max-height:calc(100dvh - 150px - var(--sat) - var(--sab));width:auto;height:auto;object-fit:contain;transition:transform .25s cubic-bezier(.2,.8,.2,1);cursor:zoom-in;border-radius:8px}
 .lbt svg{width:min(90vw,90vh);height:min(90vw,90vh);background:#f6f6f8;border-radius:24px}
-.lbt>div.z{place-items:start}.lbt>div.z img,.lbt>div.z svg{transform:scale(2.2);transform-origin:var(--ox,50%) var(--oy,50%);cursor:zoom-out}
+.lbt>div.z{display:block;overflow:auto;padding:0;scrollbar-width:none;cursor:grab}.lbt>div.z::-webkit-scrollbar{display:none}.lbt>div.z img{display:block;max-width:none;max-height:none;height:auto!important;border-radius:0;cursor:grab}.lbt>div.z svg{width:180vmin;height:180vmin}
 .lbbar{display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:13px;padding:10px 18px calc(14px + var(--sab))}.lbh{opacity:.6}
-.lbx{position:absolute;top:calc(10px + var(--sat));right:12px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:18px}
+.lbx{position:absolute;z-index:3;top:calc(12px + var(--sat));right:14px;width:46px;height:46px;border-radius:50%;background:#fff;color:#111;font-size:18px;box-shadow:0 4px 18px rgba(0,0,0,.35)}.lbx:hover{transform:scale(1.06)}
 .lba{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:30px;line-height:1;display:none}
 .lba.l{left:16px}.lba.r{right:16px}
-@media(hover:hover) and (min-width:700px){.lba{display:grid;place-items:center}.lba:hover{background:rgba(255,255,255,.26)}}
+@media(hover:hover) and (min-width:700px){.lba{display:grid;place-items:center;z-index:3}.lba:hover{background:rgba(255,255,255,.26)}}
 
 /* typography: elegant display headings */
 :root{--disp:"Fraunces","Noto Serif Khmer",Georgia,serif;--dispkm:"Noto Serif Khmer","Kantumruy Pro",serif}
@@ -468,6 +468,43 @@ body.km .info>div span{font-size:13.5px;line-height:1.7}
 .ask svg path{stroke-width:1.5}
 @media(hover:hover){.card:hover .ask{background:linear-gradient(135deg,#b4506f,#8e2a4b);box-shadow:none}}
 .tot.askt b{font-weight:400}
+
+.soon{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:36px 20px;border:1px dashed var(--line);border-radius:24px;background:var(--bg)}
+.soon b{font-family:var(--disp);font-size:22px;letter-spacing:-.01em}body.km .soon b{font-family:var(--dispkm);font-size:20px}
+.soon>span:not(.soonic){color:var(--mute);font-size:14px;max-width:36ch;line-height:1.6}
+.soonic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:var(--pinkbg);margin-bottom:6px}.soonic svg{width:28px;height:28px;fill:none;stroke:#a3324f;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.soon .wbtn{margin-top:8px;padding:0 22px;background:var(--ink);color:var(--bg)}
+/* sold out: still viewable */
+.card.isso .ph img{opacity:.62;filter:grayscale(.35)}
+.so{z-index:2;letter-spacing:.02em}
+.order.rs{background:var(--bg)!important;color:var(--ink)!important;border:1.5px solid var(--ink)!important;font-weight:400}
+.swn{min-height:1.2em}
+/* footer social: premium follow cards */
+footer nav#social{display:block;width:100%;margin:18px 0 6px}
+.fol{background:linear-gradient(160deg,#141416,#26252a);color:#f4f1ea;border-radius:24px;padding:26px 20px 20px;position:relative;overflow:hidden}
+.fol::before{content:"";position:absolute;inset:-40% -20% auto auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(212,180,120,.22),transparent 70%);pointer-events:none}
+.fol .eyebrow{color:#d4b478;letter-spacing:.18em;text-transform:uppercase;font-size:11px}
+html[lang=km] .fol .eyebrow{letter-spacing:0;text-transform:none;font-size:12.5px}
+.fol h3{font-family:Fraunces,"Noto Serif Khmer",serif;font-weight:400;font-size:24px;line-height:1.25;margin:6px 0 18px;color:#fff}
+.folg{display:grid;gap:10px}
+@media(min-width:640px){.folg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fo{display:flex!important;align-items:center;gap:14px;padding:14px 14px!important;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff!important;text-decoration:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s;position:relative}
+.fo:hover{transform:translateY(-2px);background:rgba(255,255,255,.09);border-color:rgba(212,180,120,.45)}
+.foi{flex:0 0 46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#fff;color:#111;transition:background .25s,color .25s,box-shadow .25s}
+.fo-tg:hover .foi{background:#229ed9;color:#fff}
+.fo-fb:hover .foi{background:#1877f2;color:#fff}
+.fo-tt:hover .foi{background:#000;color:#fff;box-shadow:-2px -2px 0 #25f4ee,2px 2px 0 #fe2c55}
+.fot{display:grid;line-height:1.3;min-width:0;flex:1}
+.fot b{font-weight:600;font-size:15px}
+.fot small{color:#d4b478;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fot em{font-style:normal;color:rgba(255,255,255,.55);font-size:12px;font-weight:300}
+.foa{opacity:.5;transition:opacity .25s,transform .25s}.fo:hover .foa{opacity:1;transform:translate(2px,-2px)}
+/* specifications list */
+.specs dl{margin:6px 0 0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.specs dl>div{display:grid;grid-template-columns:minmax(110px,38%) 1fr;gap:12px;padding:11px 16px;font-size:14px}
+.specs dl>div+div{border-top:1px solid var(--line)}
+.specs dt{color:var(--mute);font-weight:300}
+.specs dd{margin:0;color:var(--ink)}
 </style>
 </head>
 <body class="km">
@@ -496,7 +533,6 @@ body.km .info>div span{font-size:13.5px;line-height:1.7}
   <div class="pad">
     <footer><b style="color:var(--ink)" id="fshop"></b> · <span id="ftag"></span>
       <nav id="social"></nav>
-      <a class="staff" href="admin.html"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-t="staff"></span></a>
     </footer>
   </div>
   <nav class="tabs" aria-label="Main">
@@ -515,6 +551,7 @@ body.km .info>div span{font-size:13.5px;line-height:1.7}
       <div class="price"><b id="pusd"></b><span id="pkhr"></span></div>
       <p class="desc" id="pdesc"></p>
       <div class="hl" id="phl"></div>
+      <div class="specs" id="pspec" hidden></div>
       <div><span class="lbl" data-t="colour"></span><div class="sw" id="sw"></div><div class="swn" id="swn"></div></div>
       <label class="gift"><input type="checkbox" id="wrap" checked><span><b data-t="giftT"></b><small data-t="giftS"></small></span></label>
       <div class="gp on" id="gp">
@@ -534,13 +571,15 @@ body.km .info>div span{font-size:13.5px;line-height:1.7}
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="box" id="box"></div></div>
 <a id="lab" href="test.html" hidden style="position:fixed;right:20px;bottom:20px;z-index:20;background:#c94f72;color:#fff;text-decoration:none;font-weight:600;padding:12px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.2)">🏠 Test home</a>
 
+<script src="config.js"></script>
 <script src="data.js"></script>
+<script src="cloud.js"></script>
 <script src="ui.js"></script>
 <script>
-{
+WS_CLOUD_API.shopReady(function(){
 const T={
-km:{chatSeller:"បើកឆាតជាមួយអ្នកលក់",tagSafe:"សុវត្ថិភាព",tag7:"៧ ថ្ងៃ",okS2:"បិទភ្ជាប់ (Paste) ក្នុងឆាត Telegram ហើយផ្ញើមកយើង",newE:"ថ្មីៗ",topE:"ពេញនិយម",shopE:"ការប្រមូលផ្តុំ",revE:"មតិពិតៗ",howE:"ងាយស្រួល",delE:"សេវាកម្ម",suggE:"ណែនាំសម្រាប់អ្នក",zoomH:"ចុចពីរដង ដើម្បីពង្រីក",newT:"ទើបមកដល់ថ្មីៗ",newS:"ម៉ូដថ្មីៗ សម្រាប់អ្នកមុនគេ",topT:"ពេញនិយមបំផុត",topS:"អតិថិជនជ្រើសរើសច្រើនជាងគេ ក្នុង ៣០ ថ្ងៃនេះ",seeAll:"មើលទាំងអស់",revT:"សំឡេងពីអតិថិជនរបស់យើង",suggT:"អ្នកប្រហែលជាចូលចិត្តផងដែរ",suggS:"នាឡិកាផ្សេងទៀតដែលស្រដៀងគ្នា",items2:"គ្រឿង",cdD:"ថ្ងៃ",cdH:"ម៉ោង",cdM:"នាទី",cdS:"វិនាទី",colors:"ពណ៌",search:"ស្វែងរកនាឡិកា ឬកូដ ដូចជា W003",all:"ទាំងអស់",Men:"បុរស",Women:"នារី",Couple:"គូស្នេហ៍",under:"ក្រោម $15",heroT:"នាឡិកាស្អាត ខ្ចប់កាដូដោយក្តីស្រលាញ់",heroS:"ខ្ចប់កាដូហ្វ្រីគ្រប់ការកម្មង់ ដឹកហ្វ្រីទូទាំង ២៥ ខេត្ត-ក្រុង",heroB:"រួចរាល់សម្រាប់ជាកាដូ",shopT:"ស្វែងរកនាឡិកាដែលសាកសមនឹងអ្នក",shopS:"ចុចមើលពណ៌ទាំងអស់ ហើយឆាតកម្មង់បានភ្លាមៗ",howT:"កម្មង់ងាយៗ ត្រឹម ៤ ជំហាន",howS:"បញ្ជាក់ក្នុងរយៈពេលប្រហែល ៥ នាទី ម៉ោង ៩ ព្រឹក ដល់ ១០ យប់",s1:"ជ្រើសនាឡិកា និងពណ៌",s1d:"បន្ទាប់មកចុច ឆាតកម្មង់តាម Telegram",s2:"ផ្ញើសារដែលរៀបចំរួច",s2d:"កូដ និងពណ៌ត្រូវបានបំពេញឱ្យរួច",s3:"យើងឆ្លើយតប ប្រាប់តម្លៃ និងព័ត៌មាន",s3d:"សួរអ្វីក៏បាន ពណ៌ ទំហំ ការដឹក",s4:"ទទួលកាដូ",s4d:"១ ថ្ងៃក្នុងភ្នំពេញ ១-២ ថ្ងៃទៅខេត្ត",chT:"ម៉ូដថ្មីៗ មានលើ Telegram មុនគេ",chS:"ទំនិញចូលថ្មី និងប្រូម៉ូសិន មានប៊ូតុងកម្មង់ក្នុងប៉ុស្តិ៍នីមួយៗ",chB:"ចូលរួមតាម Telegram",delT:"ដឹកជញ្ជូនដោយយកចិត្តទុកដាក់",pp:"ក្នុងភ្នំពេញ",ppd:"ដល់ដៃក្នុងថ្ងៃ ឬថ្ងៃបន្ទាប់ អាចបង់ប្រាក់ពេលទទួល",prov:"២៥ ខេត្ត-ក្រុង",provd:"ដឹកហ្វ្រីទូទាំងប្រទេស ដល់ដៃក្នុង ១ ទៅ ២ ថ្ងៃ",payT:"ការទូទាត់",payd:"ទូទាត់តែបន្ទាប់ពីយើងបញ្ជាក់ការកម្មង់តាម Telegram",exT:"ទុកចិត្តបាន",exd:"ប្តូរបានក្នុងរយៈពេល ៧ ថ្ងៃ ប្រសិនបើទំនិញខូច",free:"ហ្វ្រី",staff:"ចូលសម្រាប់បុគ្គលិក",home:"ទំព័រដើម",find:"ស្វែងរក",colour:"ពណ៌",giftT:"ខ្ចប់កាដូ ហ្វ្រី",giftS:"ប្រអប់ និងខ្សែបូ។ អាចបន្ថែមសារ ឬរបស់ផ្សេងទៀត",noteQ:"ចង់បន្ថែមកាតសរសេរសារទេ?",noteNo:"មិនបាច់",noteYes:"បាទ/ចាស បន្ថែម",notePh:"រីករាយថ្ងៃកំណើត!...",extra:"បន្ថែមឱ្យពិសេស",qty:"ចំនួន",p1:"ដឹកហ្វ្រី",p1d:"២៥ ខេត្ត-ក្រុង",p2d:"ឆ្លើយរហ័ស",p3:"ប្តូរ ៧ ថ្ងៃ",p3d:"បើខូច",orderB:"ឆាតកម្មង់តាម Telegram",sold:"អស់ស្តុក",left:"នៅសល់",formT:"ផ្ញើសារទៅយើងតាម Telegram",opt:"មិនចាំបាច់ ប៉ុន្តែជួយយើងឆ្លើយបានលឿន",name:"ឈ្មោះ",phone:"លេខទូរស័ព្ទ",tgu:"Telegram (@username)",where:"ទីតាំង",send:"បើក Telegram ហើយផ្ញើសារ",cancel:"បិទ",need:"",okT:"សារត្រូវបានចម្លងហើយ!",okS:"សូមបិទភ្ជាប់ (Paste) ក្នុង Telegram ហើយផ្ញើមកយើង។ យើងនឹងឆ្លើយតប ប្រាប់តម្លៃ និងព័ត៌មានភ្លាមៗ។",fee:"ថ្លៃដឹក",total:"សរុប",none:"រកមិនឃើញ។ សាកកូដដូចជា W003 ឬសួរយើងតាម Telegram។",copy:"ចម្លងម្តងទៀត",backT:"ត្រឡប់",ask:"Inbox សួរតម្លៃ",askLong:"Inbox សួរតម្លៃតាម Telegram",tbc:"យើងនឹងប្រាប់តម្លៃតាម Telegram"},
-en:{chatSeller:"Open chat with seller",tagSafe:"Secure",tag7:"7 days",okS2:"Paste it into the Telegram chat and send",newE:"New season",topE:"Most coveted",shopE:"The collection",revE:"Reviews",howE:"The experience",delE:"Our promise",suggE:"Curated for you",zoomH:"Double-tap to zoom",newT:"Newly arrived",newS:"Our latest pieces, freshly unboxed",topT:"Most loved",topS:"The pieces our clients return to, this month",seeAll:"View all",revT:"Loved by our buyers",suggT:"You may also admire",suggS:"Pieces chosen to complement your taste",items2:"watches",cdD:"days",cdH:"hrs",cdM:"min",cdS:"sec",colors:"colours",search:"Search by name or code, e.g. W003",all:"All",Men:"Men",Women:"Women",Couple:"Couple",under:"Under $15",heroT:"Timeless pieces, beautifully wrapped",heroS:"Complimentary gift wrapping and free delivery to all 25 provinces and cities.",heroB:"Ready to gift",shopT:"Discover your timepiece",shopS:"Explore every colour, then reserve yours in a single conversation.",howT:"Effortless, from start to finish",howS:"Every order is confirmed within minutes, daily from 9 am to 10 pm.",s1:"Choose your piece",s1d:"Select a watch and colour, then tap to chat with us.",s2:"Send your request",s2d:"Your selection is written for you, ready to send.",s3:"Receive your quote",s3d:"We reply with the price and gladly answer any question.",s4:"Unwrap the moment",s4d:"Delivered within a day in Phnom Penh, one to two days to the provinces.",chT:"Be the first to know",chS:"New arrivals and private offers, shared first on our Telegram channel.",chB:"Join our channel",delT:"Delivered with care",pp:"Phnom Penh",ppd:"Same or next day, cash on delivery welcome",prov:"All 25 provinces",provd:"Free nationwide delivery, one to two days",payT:"Payment",payd:"Payment only after we confirm your order",exT:"Peace of mind",exd:"Exchange within 7 days should anything arrive damaged",free:"Complimentary",staff:"Staff login",home:"Home",find:"Search",colour:"Colour",giftT:"Complimentary gift wrapping",giftS:"An elegant box and ribbon. Add a handwritten card or a little extra below.",noteQ:"Include a personal card?",noteNo:"No card",noteYes:"Yes, add a card",notePh:"Happy birthday, my love...",extra:"Add a finishing touch",qty:"Quantity",p1:"Free delivery",p1d:"All 25 provinces",p2d:"personal replies",p3:"7-day exchange",p3d:"peace of mind",orderB:"Reserve on Telegram",sold:"Sold out",left:"left",formT:"Your request, ready to send",opt:"Optional, so we can serve you faster",name:"Name",phone:"Phone",tgu:"Telegram (@username)",where:"Location",send:"Open Telegram and send",cancel:"Close",need:"",okT:"Your message is copied",okS:"Simply paste it in Telegram and send. We will reply with the price and details shortly.",fee:"Delivery",total:"Total",none:"No piece matches your search. Try a code such as W003, or ask us on Telegram.",copy:"Copy again",backT:"Back",ask:"Inquire for price",askLong:"Inquire for price on Telegram",tbc:"We will share the price on Telegram"}};
+km:{soonT:"ការប្រមូលផ្តុំថ្មី នឹងមកដល់ឆាប់ៗ",soonS:"យើងកំពុងរៀបចំនាឡិកាថ្មីៗសម្រាប់អ្នក។ តាមដាន Telegram របស់យើង ដើម្បីដឹងមុនគេ។",chatSeller:"បើកឆាតជាមួយអ្នកលក់",tagSafe:"សុវត្ថិភាព",tag7:"៧ ថ្ងៃ",okS2:"បិទភ្ជាប់ (Paste) ក្នុងឆាត Telegram ហើយផ្ញើមកយើង",newE:"ថ្មីៗ",topE:"ពេញនិយម",shopE:"ការប្រមូលផ្តុំ",revE:"មតិពិតៗ",howE:"ងាយស្រួល",delE:"សេវាកម្ម",suggE:"ណែនាំសម្រាប់អ្នក",zoomH:"ចុចពីរដង ដើម្បីពង្រីក · Esc ដើម្បីបិទ",newT:"ទើបមកដល់ថ្មីៗ",newS:"ម៉ូដថ្មីៗ សម្រាប់អ្នកមុនគេ",topT:"ពេញនិយមបំផុត",topS:"អតិថិជនជ្រើសរើសច្រើនជាងគេ ក្នុង ៣០ ថ្ងៃនេះ",seeAll:"មើលទាំងអស់",revT:"សំឡេងពីអតិថិជនរបស់យើង",suggT:"អ្នកប្រហែលជាចូលចិត្តផងដែរ",suggS:"នាឡិកាផ្សេងទៀតដែលស្រដៀងគ្នា",items2:"គ្រឿង",cdD:"ថ្ងៃ",cdH:"ម៉ោង",cdM:"នាទី",cdS:"វិនាទី",colors:"ពណ៌",search:"ស្វែងរកនាឡិកា ឬកូដ ដូចជា W003",all:"ទាំងអស់",Men:"បុរស",Women:"នារី",Couple:"គូស្នេហ៍",under:"ក្រោម $15",heroT:"នាឡិកាស្អាត ខ្ចប់កាដូដោយក្តីស្រលាញ់",heroS:"ខ្ចប់កាដូហ្វ្រីគ្រប់ការកម្មង់ ដឹកហ្វ្រីទូទាំង ២៥ ខេត្ត-ក្រុង",heroB:"រួចរាល់សម្រាប់ជាកាដូ",shopT:"ស្វែងរកនាឡិកាដែលសាកសមនឹងអ្នក",shopS:"ចុចមើលពណ៌ទាំងអស់ ហើយឆាតកម្មង់បានភ្លាមៗ",howT:"កម្មង់ងាយៗ ត្រឹម ៤ ជំហាន",howS:"បញ្ជាក់ក្នុងរយៈពេលប្រហែល ៥ នាទី ម៉ោង ៩ ព្រឹក ដល់ ១០ យប់",s1:"ជ្រើសនាឡិកា និងពណ៌",s1d:"បន្ទាប់មកចុច ឆាតកម្មង់តាម Telegram",s2:"ផ្ញើសារដែលរៀបចំរួច",s2d:"កូដ និងពណ៌ត្រូវបានបំពេញឱ្យរួច",s3:"យើងឆ្លើយតប ប្រាប់តម្លៃ និងព័ត៌មាន",s3d:"សួរអ្វីក៏បាន ពណ៌ ទំហំ ការដឹក",s4:"ទទួលកាដូ",s4d:"១ ថ្ងៃក្នុងភ្នំពេញ ១-២ ថ្ងៃទៅខេត្ត",chT:"ម៉ូដថ្មីៗ មានលើ Telegram មុនគេ",chS:"ទំនិញចូលថ្មី និងប្រូម៉ូសិន មានប៊ូតុងកម្មង់ក្នុងប៉ុស្តិ៍នីមួយៗ",chB:"ចូលរួមតាម Telegram",delT:"ដឹកជញ្ជូនដោយយកចិត្តទុកដាក់",pp:"ក្នុងភ្នំពេញ",ppd:"ដល់ដៃក្នុងថ្ងៃ ឬថ្ងៃបន្ទាប់ អាចបង់ប្រាក់ពេលទទួល",prov:"២៥ ខេត្ត-ក្រុង",provd:"ដឹកហ្វ្រីទូទាំងប្រទេស ដល់ដៃក្នុង ១ ទៅ ២ ថ្ងៃ",payT:"ការទូទាត់",payd:"ទូទាត់តែបន្ទាប់ពីយើងបញ្ជាក់ការកម្មង់តាម Telegram",exT:"ទុកចិត្តបាន",exd:"ប្តូរបានក្នុងរយៈពេល ៧ ថ្ងៃ ប្រសិនបើទំនិញខូច",free:"ហ្វ្រី",staff:"ចូលសម្រាប់បុគ្គលិក",followE:"តាមដានយើង",followT:"ភ្ជាប់ជាមួយ Watchie Station",tgS:"ឆាត និងកម្មង់",ttS:"វីដេអូ និងម៉ូដថ្មីៗ",fbS:"ព័ត៌មាន និងប្រូម៉ូសិន",home:"ទំព័រដើម",find:"ស្វែងរក",colour:"ពណ៌",giftT:"ខ្ចប់កាដូ ហ្វ្រី",giftS:"ប្រអប់ និងខ្សែបូ។ អាចបន្ថែមសារ ឬរបស់ផ្សេងទៀត",noteQ:"ចង់បន្ថែមកាតសរសេរសារទេ?",noteNo:"មិនបាច់",noteYes:"បាទ/ចាស បន្ថែម",notePh:"រីករាយថ្ងៃកំណើត!...",extra:"បន្ថែមឱ្យពិសេស",qty:"ចំនួន",p1:"ដឹកហ្វ្រី",p1d:"២៥ ខេត្ត-ក្រុង",p2d:"ឆ្លើយរហ័ស",p3:"ប្តូរ ៧ ថ្ងៃ",p3d:"បើខូច",orderB:"ឆាតកម្មង់តាម Telegram",sold:"អស់ពីស្តុក",restockB:"អស់ពីស្តុក · សួរពេលមានវិញ",soldN:"អស់ពីស្តុក អាចមើលរូប និងសួរពេលមានស្តុកវិញ",left:"នៅសល់",formT:"ផ្ញើសារទៅយើងតាម Telegram",opt:"មិនចាំបាច់ ប៉ុន្តែជួយយើងឆ្លើយបានលឿន",name:"ឈ្មោះ",phone:"លេខទូរស័ព្ទ",tgu:"Telegram (@username)",where:"ទីតាំង",send:"បើក Telegram ហើយផ្ញើសារ",cancel:"បិទ",need:"",okT:"សារត្រូវបានចម្លងហើយ!",okS:"សូមបិទភ្ជាប់ (Paste) ក្នុង Telegram ហើយផ្ញើមកយើង។ យើងនឹងឆ្លើយតប ប្រាប់តម្លៃ និងព័ត៌មានភ្លាមៗ។",fee:"ថ្លៃដឹក",total:"សរុប",none:"រកមិនឃើញ។ សាកកូដដូចជា W003 ឬសួរយើងតាម Telegram។",copy:"ចម្លងម្តងទៀត",backT:"ត្រឡប់",ask:"Inbox សួរតម្លៃ",askLong:"Inbox សួរតម្លៃតាម Telegram",tbc:"យើងនឹងប្រាប់តម្លៃតាម Telegram"},
+en:{soonT:"A new collection is on its way",soonS:"We are preparing new pieces for you. Follow us on Telegram to see them first.",chatSeller:"Open chat with seller",tagSafe:"Secure",tag7:"7 days",okS2:"Paste it into the Telegram chat and send",newE:"New season",topE:"Most coveted",shopE:"The collection",revE:"Reviews",howE:"The experience",delE:"Our promise",suggE:"Curated for you",zoomH:"Double-tap to zoom · Esc to close",newT:"Newly arrived",newS:"Our latest pieces, freshly unboxed",topT:"Most loved",topS:"The pieces our clients return to, this month",seeAll:"View all",revT:"Loved by our buyers",suggT:"You may also admire",suggS:"Pieces chosen to complement your taste",items2:"watches",cdD:"days",cdH:"hrs",cdM:"min",cdS:"sec",colors:"colours",search:"Search by name or code, e.g. W003",all:"All",Men:"Men",Women:"Women",Couple:"Couple",under:"Under $15",heroT:"Timeless pieces, beautifully wrapped",heroS:"Complimentary gift wrapping and free delivery to all 25 provinces and cities.",heroB:"Ready to gift",shopT:"Discover your timepiece",shopS:"Explore every colour, then reserve yours in a single conversation.",howT:"Effortless, from start to finish",howS:"Every order is confirmed within minutes, daily from 9 am to 10 pm.",s1:"Choose your piece",s1d:"Select a watch and colour, then tap to chat with us.",s2:"Send your request",s2d:"Your selection is written for you, ready to send.",s3:"Receive your quote",s3d:"We reply with the price and gladly answer any question.",s4:"Unwrap the moment",s4d:"Delivered within a day in Phnom Penh, one to two days to the provinces.",chT:"Be the first to know",chS:"New arrivals and private offers, shared first on our Telegram channel.",chB:"Join our channel",delT:"Delivered with care",pp:"Phnom Penh",ppd:"Same or next day, cash on delivery welcome",prov:"All 25 provinces",provd:"Free nationwide delivery, one to two days",payT:"Payment",payd:"Payment only after we confirm your order",exT:"Peace of mind",exd:"Exchange within 7 days should anything arrive damaged",free:"Complimentary",staff:"Staff login",followE:"Follow us",followT:"Stay close to Watchie Station",tgS:"Chat & order",ttS:"Videos & new arrivals",fbS:"News & offers",home:"Home",find:"Search",colour:"Colour",giftT:"Complimentary gift wrapping",giftS:"An elegant box and ribbon. Add a handwritten card or a little extra below.",noteQ:"Include a personal card?",noteNo:"No card",noteYes:"Yes, add a card",notePh:"Happy birthday, my love...",extra:"Add a finishing touch",qty:"Quantity",p1:"Free delivery",p1d:"All 25 provinces",p2d:"personal replies",p3:"7-day exchange",p3d:"peace of mind",orderB:"Reserve on Telegram",sold:"Sold out",restockB:"Sold out · Ask about restock",soldN:"Sold out. Browse the photos and ask us when it returns.",left:"left",formT:"Your request, ready to send",opt:"Optional, so we can serve you faster",name:"Name",phone:"Phone",tgu:"Telegram (@username)",where:"Location",send:"Open Telegram and send",cancel:"Close",need:"",okT:"Your message is copied",okS:"Simply paste it in Telegram and send. We will reply with the price and details shortly.",fee:"Delivery",total:"Total",none:"No piece matches your search. Try a code such as W003, or ask us on Telegram.",copy:"Copy again",backT:"Back",ask:"Inquire for price",askLong:"Inquire for price on Telegram",tbc:"We will share the price on Telegram"}};
 let L="km";try{L=localStorage.getItem("ws-lang")||"km"}catch(e){}
 const t=k=>T[L][k]??k,$=id=>document.getElementById(id),{esc,usd}=WS;
 let S=WS.load();const ST=S.settings,khr=n=>WS.khr(n,ST.rate);
@@ -560,7 +599,15 @@ function texts(){if(typeof promos==="function"&&$("ptrack"))try{promos()}catch(e
   $("promo").textContent=L==="km"?ST.promoKm:ST.promo;
   $("shopname").textContent=$("fshop").textContent=ST.shop;if($("hlogo")&&!$("hlogo").firstChild)$("hlogo").innerHTML=WS.LOGO;$("ftag").textContent=ST.tagline;
   document.querySelectorAll(".tgl").forEach(a=>a.href=WS.tgLink(S));
-  $("social").innerHTML=[["TikTok",ST.tiktok],["Instagram",ST.instagram],["Facebook",ST.facebook],["Telegram "+ST.tgPhone,WS.tgLink(S)]].filter(x=>x[1]).map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join("");
+  {const SIC={tg:'<path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2l-11 6.9-4.7-1.5c-1-.3-1-1 .2-1.5L20.6 3c.9-.3 1.6.2 1.3 1.3z"/>',
+    tt:'<path fill="currentColor" d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>',
+    fb:'<path fill="currentColor" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"/>'};
+  const seg=u=>{try{return decodeURIComponent(new URL(u).pathname.replace(/^\/+|\/+$/g,"").split("/")[0]||"")}catch(e){return""}};
+  const ttH=seg(ST.tiktok||""),fbH=seg(ST.facebook||"");
+  const L3=[["tg","Telegram",WS.tgLink(S),ST.tgUser?"@"+ST.tgUser.replace(/^@/,""):ST.tgPhone,t("tgS")],
+    ["tt","TikTok",ttH?ST.tiktok:"",ttH.startsWith("@")?ttH:"@"+ttH,t("ttS")],
+    ["fb","Facebook",fbH&&fbH!=="profile.php"||/[?&]id=/.test(ST.facebook||"")?ST.facebook:"",fbH&&fbH!=="profile.php"?fbH:ST.shop,t("fbS")]].filter(x=>x[2]);
+  $("social").innerHTML=`<div class="fol"><span class="eyebrow">${esc(t("followE"))}</span><h3>${esc(t("followT"))}</h3><div class="folg">${L3.map(([k,n,u,h,sub])=>`<a class="fo fo-${k}" href="${esc(u)}" target="_blank" rel="noopener"><span class="foi"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${SIC[k]}</svg></span><span class="fot"><b>${n}</b><small>${esc(h)}</small><em>${esc(sub)}</em></span><svg class="foa" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`).join("")}</div></div>`}
   const II={pin:"M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",truck:"M3 6h11v10H3zM14 9h4l3 3v4h-7M7.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z",pay:"M3 6h18v12H3zM3 10h18M7 15h4",ex:"M4 9h13l-3-3M20 15H7l3 3"};
   $("info").innerHTML=[["pin",t("pp"),ST.feePP?usd(ST.feePP):t("free"),t("ppd")],["truck",t("prov"),+ST.feeProv?usd(ST.feeProv):t("free"),t("provd")],["pay",t("payT"),t("tagSafe"),t("payd")],["ex",t("exT"),t("tag7"),t("exd")]].map(r=>`<div><b><span class="ii"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${II[r[0]]}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><em class="fee">${esc(r[2])}</em><span class="it">${esc(r[1])}</span></b><span>${esc(r[3])}</span></div>`).join("");
   $("chips").innerHTML=["all","Men","Women","Couple"].concat(ST.hidePrices!==false?[]:["under"]).map(c=>`<button data-c="${c}" aria-pressed="${c===cat}">${t(c)}</button>`).join("");
@@ -569,11 +616,11 @@ function texts(){if(typeof promos==="function"&&$("ptrack"))try{promos()}catch(e
 const CHAT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 const priceHTML=p=>hid(p)?`<span class="ask">${CHAT}${esc(t("ask"))}</span>`:`<b class="pp">${usd(p.price)}</b>`;
 const dotsHTML=p=>`<span class="cdots">${p.v.slice(0,5).map(v=>`<i style="background:linear-gradient(135deg,${esc(v[2])} 50%,${esc(v[3])} 50%)"></i>`).join("")}${p.v.length>5?`<em>+${p.v.length-5}</em>`:""}</span>`;
-function cardHTML(p,extra){return `<button class="card${extra?" "+extra.cls:""}" data-p="${esc(p.c)}">${extra&&extra.rank?`<span class="rank">${extra.rank}</span>`:""}<div class="ph">${bdgHTML(p)}${soldOut(p)?`<span class="so">${t("sold")}</span>`:""}${WS.pimg(p)}</div><div class="cb"><div class="nm">${esc(p.n)}</div><div class="cm"><span class="cc">${esc(p.c)}</span>${dotsHTML(p)}</div>${priceHTML(p)}</div></button>`}
+function cardHTML(p,extra){return `<button class="card${extra?" "+extra.cls:""}${soldOut(p)?" isso":""}" data-p="${esc(p.c)}">${extra&&extra.rank?`<span class="rank">${extra.rank}</span>`:""}<div class="ph">${bdgHTML(p)}${soldOut(p)?`<span class="so">${t("sold")}</span>`:""}${WS.pimg(p)}</div><div class="cb"><div class="nm">${esc(p.n)}</div><div class="cm"><span class="cc">${esc(p.c)}</span>${dotsHTML(p)}</div>${priceHTML(p)}</div></button>`}
 function grid(){
   const q=$("q").value.trim().toLowerCase();
   const L2=PR().filter(p=>(cat==="all"||(cat==="under"?(!hid(p)&&p.price<=15):p.cat===cat))&&(!q||(p.n+" "+p.c).toLowerCase().includes(q)));
-  $("grid").innerHTML=L2.length?L2.map(p=>cardHTML(p)).join(""):`<p class="empty">${t("none")}</p>`;
+  $("grid").innerHTML=L2.length?L2.map(p=>cardHTML(p)).join(""):!PR().length?`<div class="soon"><span class="soonic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 4M9 3 8 7M8 17l1 4h6l1-4M12 9v3l2 1.5M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z"/></svg></span><b>${t("soonT")}</b><span>${t("soonS")}</span><a class="wbtn tgl" href="${esc(WS.tgLink(S))}" target="_blank" rel="noopener">${t("chB")}</a></div>`:`<p class="empty">${t("none")}</p>`;
   if($("gcount"))$("gcount").textContent=L2.length+" "+t("items2");
   window.wsReveal&&wsReveal();
 }
@@ -609,21 +656,22 @@ function renderCar(){const p=cur;const img=(f,k)=>`<div><img src="${esc(f)}" alt
   $("car").innerHTML=list.length?list.map(img).join(""):`<div>${WS.watch(p.v[ci],p.shape)}</div>`;$("car").scrollLeft=0;
   const n=Math.max(1,list.length);$("dots").innerHTML=Array(n).fill("<i></i>").join("");$("dots").style.visibility=n>1?"visible":"hidden";$("dots").children[0]?.classList.add("on")}
 function pick(i){ci=i;[...$("sw").children].forEach((b,j)=>b.setAttribute("aria-pressed",j===i));renderCar();if(carMode==="v")[...$("dots").children].forEach((d,j)=>d.classList.toggle("on",j===i));
-  const s=stockV(cur,i);$("swn").textContent=cur.v[i][0]+(s<=0?" · "+t("sold"):s<=3?" · "+t("left")+" "+s:"");$("order").disabled=s<=0;if(qty>s&&s>0){qty=s;$("qn").textContent=qty}totals()}
+  const s=stockV(cur,i);$("swn").textContent=cur.v[i][0]+(s<=0?" · "+t("sold"):s<=3?" · "+t("left")+" "+s:"");const ob=$("order"),os=ob.querySelector("span");ob.disabled=false;ob.classList.toggle("rs",s<=0);os.dataset.t=s<=0?"restockB":"orderB";os.textContent=t(os.dataset.t);if(qty>s&&s>0){qty=s;$("qn").textContent=qty}totals()}
 function syncGift(){const on=$("wrap").checked;$("gp").classList.toggle("on",on);
   [...$("noteSeg").children].forEach(b=>b.setAttribute("aria-pressed",(b.dataset.v==="1")===noteOn));$("noteBox").hidden=!noteOn;
   [...$("adds").children].forEach(b=>b.setAttribute("aria-pressed",addSel.has(b.dataset.id)));if(cur)totals()}
 
-const HLI={watch:"M9 3h6l1 4M9 3 8 7M8 17l1 4h6l1-4M12 9v3l2 1.5M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z",shape:"M8.5 3h7L21 8.5v7L15.5 21h-7L3 15.5v-7z",color:"M12 21a9 9 0 1 1 9-9c0 2.5-2 3-3.5 3H15a2 2 0 0 0-1.5 3.3c.6.8 0 2.7-1.5 2.7zM7.5 11h.01M10 7h.01M14.5 7h.01M17 11h.01",gift:"M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7S10.5 3 8 3.5 7 7 12 7zM12 7s1.5-4 4-3.5S17 7 12 7z",truck:"M3 6h11v10H3zM14 9h4l3 3v4h-7M7.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z",stock:"M20 7 12 3 4 7v10l8 4 8-4zM4 7l8 4 8-4M12 11v10M8.5 13.5l2 2 4-4",round:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z",square:"M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4z"};
+const HLI={mv:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",wr:"M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z",watch:"M9 3h6l1 4M9 3 8 7M8 17l1 4h6l1-4M12 9v3l2 1.5M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z",shape:"M8.5 3h7L21 8.5v7L15.5 21h-7L3 15.5v-7z",color:"M12 21a9 9 0 1 1 9-9c0 2.5-2 3-3.5 3H15a2 2 0 0 0-1.5 3.3c.6.8 0 2.7-1.5 2.7zM7.5 11h.01M10 7h.01M14.5 7h.01M17 11h.01",gift:"M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7S10.5 3 8 3.5 7 7 12 7zM12 7s1.5-4 4-3.5S17 7 12 7z",truck:"M3 6h11v10H3zM14 9h4l3 3v4h-7M7.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z",stock:"M20 7 12 3 4 7v10l8 4 8-4zM4 7l8 4 8-4M12 11v10M8.5 13.5l2 2 4-4",round:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z",square:"M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4z"};
 function phl(p){const km=L==="km",stock=p.v.reduce((a,v)=>a+Math.max(0,v[1]),0);
   const shp={round:km?"មូល":"Round",oct:km?"ប្រាំបីជ្រុង":"Octagonal",square:km?"ការ៉េ":"Square",rect:km?"ចតុកោណ":"Rectangular",tonneau:"Tonneau"}[p.shape]||"";
-  const it=[["watch",km?"ប្រភេទ":"For",t(p.cat)],shp?[HLI[p.shape]?p.shape:"shape",km?"រាង":"Case",shp]:null,["color",km?"ពណ៌":"Colours",p.v.length+" "+(km?"ពណ៌":"options")],["gift",km?"កាដូ":"Gift",km?"ប្រអប់ ហ្វ្រី":"Box included"],["truck",km?"ដឹក":"Delivery",km?"ហ្វ្រី ២៥ ខេត្ត":"Free nationwide"],["stock",km?"ស្តុក":"Stock",stock>0?(stock<=3?(km?"សល់ "+stock:"Only "+stock+" left"):(km?"មានស្តុក":"In stock")):(km?"អស់":"Sold out")]].filter(Boolean);
-  $("phl").innerHTML=it.map(([i,k,v])=>`<div><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${HLI[i]}"/></svg></i><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}
+  const sr=WS.specRows(p,km),sg=k=>(sr.find(x=>x[0]===k)||[])[2];const it=[["watch",km?"ប្រភេទ":"For",t(p.cat)],sg("mv")?["mv",km?"ម៉ាស៊ីន":"Movement",sg("mv").replace(/\s*\(.*\)/,"").replace(" mechanical","")]:null,sg("wr")?["wr",km?"ធន់ទឹក":"Water",sg("wr").split(" · ")[0]]:null,shp?[HLI[p.shape]?p.shape:"shape",km?"រាង":"Case",shp]:null,["color",km?"ពណ៌":"Colours",p.v.length+" "+(km?"ពណ៌":"options")],["gift",km?"កាដូ":"Gift",km?"ប្រអប់ ហ្វ្រី":"Box included"],["truck",km?"ដឹក":"Delivery",km?"ហ្វ្រី ២៥ ខេត្ត":"Free nationwide"],["stock",km?"ស្តុក":"Stock",stock>0?(stock<=3?(km?"សល់ "+stock:"Only "+stock+" left"):(km?"មានស្តុក":"In stock")):(km?"អស់":"Sold out")]].filter(Boolean);
+  $("phl").innerHTML=it.map(([i,k,v])=>`<div><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${HLI[i]}"/></svg></i><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("");
+  $("pspec").innerHTML=sr.length?`<span class="lbl">${km?"លក្ខណៈបច្ចេកទេស":"Specifications"}</span><dl>${sr.map(([k,a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}${/poedagar/i.test(p.n)?`<div><dt>${km?"ម៉ាក":"Brand"}</dt><dd>Poedagar</dd></div>`:""}</dl>`:"";$("pspec").hidden=!sr.length}
 function fill(){const p=cur;
   carKey="";
   $("ptag").innerHTML=(p.tag||TOPS.includes(p.c))?bdgHTML(p,true):esc(t("giftT"));$("pcode").textContent=p.c+" · "+t(p.cat);
   $("pname").textContent=p.n;$("pusd").textContent=hid(p)?t("askLong"):usd(p.price);$("pkhr").textContent=hid(p)?"":khr(p.price);$("pdesc").textContent=p.d;phl(p);
-  $("sw").innerHTML=p.v.map((v,i)=>`<button data-i="${i}" aria-label="${esc(v[0])}" ${v[1]<=0?"disabled":""}><i style="background:linear-gradient(135deg,${esc(v[2])} 50%,${esc(v[3])} 50%)"></i></button>`).join("");
+  $("sw").innerHTML=p.v.map((v,i)=>`<button data-i="${i}" aria-label="${esc(v[0])}${v[1]<=0?" · "+esc(t("sold")):""}" class="${v[1]<=0?"out":""}"><i style="background:linear-gradient(135deg,${esc(v[2])} 50%,${esc(v[3])} 50%)"></i></button>`).join("");
   $("adds").innerHTML=AD().map(a=>`<button class="add" data-id="${esc(a.id)}" aria-pressed="false"><div class="ai">${WS.aimg(a)}</div><b>${esc(a.n)}</b><span>${hid(cur)?"":"+"+usd(a.price)}</span></button>`).join("");
   $("addsWrap").hidden=!AD().length;syncGift();pick(ci);suggest(p);
 }
@@ -633,7 +681,7 @@ function open(code){const p=PR().find(x=>x.c.toLowerCase()===code.toLowerCase())
   $("pv").classList.add("on");$("pvin").scrollTop=0;$("car").scrollLeft=0;document.body.style.overflow="hidden"}
 function close(){$("pv").classList.remove("on");document.body.style.overflow=""}
 function goBack(){close();$("sheet").classList.remove("on");try{history.replaceState(null,"",location.pathname+location.search)}catch(x){}}
-function route(){const h=decodeURIComponent(location.hash.slice(1));if(/^w\d+$/i.test(h))open(h);else close()}
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(h&&PR().some(x=>x.c.toLowerCase()===h.toLowerCase()))open(h);else close()}
 const PROV=[["Phnom Penh","ភ្នំពេញ"],["Banteay Meanchey","បន្ទាយមានជ័យ"],["Battambang","បាត់ដំបង"],["Kampong Cham","កំពង់ចាម"],["Kampong Chhnang","កំពង់ឆ្នាំង"],["Kampong Speu","កំពង់ស្ពឺ"],["Kampong Thom","កំពង់ធំ"],["Kampot","កំពត"],["Kandal","កណ្ដាល"],["Kep","កែប"],["Koh Kong","កោះកុង"],["Kratie","ក្រចេះ"],["Mondulkiri","មណ្ឌលគិរី"],["Oddar Meanchey","ឧត្ដរមានជ័យ"],["Pailin","ប៉ៃលិន"],["Preah Sihanouk","ព្រះសីហនុ"],["Preah Vihear","ព្រះវិហារ"],["Prey Veng","ព្រៃវែង"],["Pursat","ពោធិ៍សាត់"],["Ratanakiri","រតនគិរី"],["Siem Reap","សៀមរាប"],["Stung Treng","ស្ទឹងត្រែង"],["Svay Rieng","ស្វាយរៀង"],["Takeo","តាកែវ"],["Tbong Khmum","ត្បូងឃ្មុំ"]];
 function orderSheet(){
   let d={};try{d=JSON.parse(localStorage.getItem("ws-me"))||{}}catch(e){}
@@ -667,6 +715,7 @@ function orderText(){const w=$("wrap").checked,ex=w?[...addSel].map(id=>S.adds.f
   if(nt)L2.push(`💌 ${km?"កាតសារ":"Card"}: "${nt}"`);
   if(ex.length)L2.push(`✨ ${km?"បន្ថែម":"Extras"}: ${ex.map(a=>a.n).join(", ")}`);
   if(link)L2.push("",`🔗 ${link}`);
+  if(stockV(cur,ci)<=0){for(let i=L2.length-1;i>3;i--)if(/^(🔢|💵|🎀|💌|✨)/.test(L2[i]))L2.splice(i,1);L2.splice(1,1,km?"ខ្ញុំចាប់អារម្មណ៍នាឡិកានេះ ប៉ុន្តែឃើញអស់ពីស្តុក:":"I love this piece, but it shows sold out:");L2.push("",km?"តើនឹងមានស្តុកមកវិញពេលណា? សូមប្រាប់ខ្ញុំផង 🙏":"Will it be back in stock soon? Please let me know. Thank you 🙏");return L2.join("\n")}
   L2.push("",h?(km?"សូមប្រាប់តម្លៃ និងព័ត៌មានបន្ថែម 🙏":"Could you share the price and details? Thank you 🙏"):(km?"សូមបញ្ជាក់ការកម្មង់ 🙏":"Please confirm my order. Thank you 🙏"));
   return L2.join("\n")}
 function copyText(text){try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).catch(()=>fallbackCopy(text));return}}catch(e){}fallbackCopy(text)}
@@ -737,9 +786,22 @@ function lbCount(){const n=$("lbt").children.length,k=Math.round($("lbt").scroll
 function lbClose(){$("lb").hidden=true;$("lbt").innerHTML=""}
 $("car").addEventListener("click",e=>{const d=e.target.closest(".car>div");if(!d)return;lbOpen([...$("car").children].indexOf(d))});
 $("lbt").addEventListener("scroll",()=>lbCount(),{passive:true});
-let lbTap=0;$("lbt").addEventListener("click",e=>{const d=e.target.closest(".lbt>div");if(!d)return;const now=Date.now(),dbl=now-lbTap<320||matchMedia("(hover:hover)").matches;lbTap=now;
-  if(e.target===d&&!d.classList.contains("z")){lbClose();return}
-  if(dbl){const m=d.querySelector("img,svg");if(m&&!d.classList.contains("z")){const r=m.getBoundingClientRect();d.style.setProperty("--ox",((e.clientX-r.left)/r.width*100)+"%");d.style.setProperty("--oy",((e.clientY-r.top)/r.height*100)+"%")}d.classList.toggle("z")}});
+let lbTap=0,lbTT=null;
+function lbZoom(d,cx,cy){const m=d.querySelector("img,svg");if(!m)return;
+  if(d.classList.contains("z")){d.classList.remove("z");m.style.width="";d.scrollTo(0,0);return}
+  const r=m.getBoundingClientRect(),fx=(cx-r.left)/r.width,fy=(cy-r.top)/r.height;
+  const nat=m.naturalWidth||r.width*2,W=nat>r.width*1.3?nat:r.width*1.8;
+  d.classList.add("z");m.style.width=Math.round(W)+"px";
+  requestAnimationFrame(()=>{const H=m.getBoundingClientRect().height;d.scrollLeft=Math.max(0,fx*W-d.clientWidth/2);d.scrollTop=Math.max(0,fy*H-d.clientHeight/2)})}
+$("lbt").addEventListener("click",e=>{const d=e.target.closest(".lbt>div");if(!d)return;
+  if(d.dataset.drag==="1"){d.dataset.drag="";return}
+  const onImg=!!e.target.closest("img,svg"),now=Date.now(),dbl=now-lbTap<320;lbTap=now;
+  if(dbl){clearTimeout(lbTT);lbZoom(d,e.clientX,e.clientY);return}
+  if(!onImg&&!d.classList.contains("z")){lbTT=setTimeout(lbClose,330)}});
+/* drag to look around a zoomed photo with the mouse */
+$("lbt").addEventListener("mousedown",e=>{const d=e.target.closest(".lbt>div.z");if(!d)return;e.preventDefault();const sx=e.clientX,sy=e.clientY,l=d.scrollLeft,t2=d.scrollTop;let mv=false;
+  const mm=ev=>{const dx=ev.clientX-sx,dy=ev.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>4)mv=true;d.scrollLeft=l-dx;d.scrollTop=t2-dy};
+  const mu=()=>{removeEventListener("mousemove",mm);removeEventListener("mouseup",mu);if(mv)d.dataset.drag="1"};addEventListener("mousemove",mm);addEventListener("mouseup",mu)});
 $("lbx").addEventListener("click",lbClose);
 document.querySelectorAll("[data-lb]").forEach(b=>b.addEventListener("click",()=>{const w=$("lbt").clientWidth,k=Math.round($("lbt").scrollLeft/w)+(+b.dataset.lb),n=$("lbt").children.length;$("lbt").scrollTo({left:((k+n)%n)*w,behavior:"smooth"})}));
 document.addEventListener("keydown",e=>{if($("lb").hidden)return;if(e.key==="Escape"){e.stopImmediatePropagation();lbClose()}if(e.key==="ArrowRight"||e.key==="ArrowLeft")document.querySelector(`[data-lb="${e.key==="ArrowRight"?1:-1}"]`).click()},true);
@@ -755,10 +817,11 @@ document.addEventListener("keydown",e=>{if($("lb").hidden)return;if(e.key==="Esc
 texts();route();
 let framed=true;try{framed=window.self!==window.top&&window.parent.location.pathname.endsWith("test.html")}catch(e){framed=false}
 /* Testing home: on a laptop, when the shop is opened from a local file or the Claude preview, start on the test home. The live site on GitHub always opens the shop. */
-try{const testHost=location.protocol==="file:"||/claude|anthropic|usercontent|localhost|^127\.|^$/.test(location.hostname);
+const testHost=location.protocol==="file:"||/claude|anthropic|usercontent|localhost|^127\.|^$/.test(location.hostname);
+try{
   if(!framed&&testHost&&window.innerWidth>=900&&matchMedia("(pointer:fine)").matches&&!sessionStorage.getItem("ws-shop")&&!location.hash){location.replace("test.html");}}catch(e){}
-const lab=$("lab");const showLab=()=>{lab.hidden=framed||window.innerWidth<900||!matchMedia("(pointer:fine)").matches};showLab();window.addEventListener("resize",showLab);
-}
+const lab=$("lab");if(!testHost)lab.remove();const showLab=()=>{if(!testHost)return;lab.hidden=framed||window.innerWidth<900||!matchMedia("(pointer:fine)").matches};showLab();window.addEventListener("resize",showLab);
+});
 </script>
 <script>
 /* scroll reveal for product cards */
