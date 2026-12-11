@@ -665,7 +665,6 @@ const TESTHOST=location.protocol==="file:"||/claude|usercontent|localhost|127\.0
 function syncUsers(){const B0=window.WS_USERS;if(!B0||!Array.isArray(B0.list))return;let ch=false;
   const B={rev:B0.rev,list:B0.list.filter(u=>!u.testOnly||TESTHOST)};
   if(!TESTHOST){const n=S.staff.length;S.staff=S.staff.filter(x=>!B0.list.some(u=>u.testOnly&&u.user===x.user));if(S.staff.length!==n)ch=true}
-  if((B.rev||0)>(S.usersRev||0)&&Array.isArray(B0.remove)){const n=S.staff.length;S.staff=S.staff.filter(x=>!B0.remove.includes(x.user||""));if(S.staff.length!==n)ch=true}
   if((B.rev||0)>(S.usersRev||0)){B.list.forEach(u=>{const i=S.staff.findIndex(x=>(x.user||"")===u.user);const c=JSON.parse(JSON.stringify(u));if(i>=0)S.staff[i]=Object.assign(S.staff[i],c);else S.staff.unshift(c)});S.usersRev=B.rev||0;ch=true}
   B.list.forEach(u=>{if(!S.staff.some(x=>(x.user||"")===u.user)){S.staff.push(JSON.parse(JSON.stringify(u)));ch=true}});
   if(!S.staff.some(x=>x.role==="owner"&&hasPw(x))){B.list.filter(u=>u.role==="owner").forEach(u=>{S.staff=S.staff.filter(x=>x.user!==u.user);S.staff.unshift(JSON.parse(JSON.stringify(u)))});ch=true}

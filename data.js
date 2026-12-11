@@ -6,15 +6,7 @@
 const KEY="ws-data-v2";
 const pad=n=>String(n).padStart(2,"0");
 const day=(o=0)=>{const d=new Date();d.setDate(d.getDate()-o);return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
-/* real website (GitHub, Cloudflare...): start clean with no sample products, orders or buyers.
-   Sample data only appears in the Claude preview and when the files are opened on your own computer. */
-const LIVE=(function(){try{return /^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent|localhost|^127\.|^$/.test(location.hostname)}catch(e){return false}})();
-const SAMPLE={codes:["W001","W002","W003","W004","W005","W006","W007","W008"],names:["Poedagar J1","Poedagar V1","Poedagar V3 All Black","Poedagar Leather","Casio Classic Men","Petite Rose","Couple Set Duo","Mesh Minimal"],orders:["o1","o2","o3","o4","o5","o6"],purch:["p1","p2","p3","p4","p5","p6","p7"],phones:["012 345 678","096 111 2233","088 765 4321","070 555 019","015 222 909"]};
-function cleanSample(S){S.products=(S.products||[]).filter(p=>!(SAMPLE.codes.includes(p.c)&&SAMPLE.names.includes(p.n)));
-  S.orders=(S.orders||[]).filter(o=>!SAMPLE.orders.includes(o.id));S.purchases=(S.purchases||[]).filter(p=>!SAMPLE.purch.includes(p.id));
-  S.customers=(S.customers||[]).filter(c=>!SAMPLE.phones.includes(c.phone));S.promos=(S.promos||[]).filter(p=>p.id!=="pr2");if(S.seq===105&&!S.orders.some(o=>o.no))S.seq=0;S.liveClean=true;return S}
-function seed(){const S=seed0();return LIVE?cleanSample(S):S}
-function seed0(){return{
+function seed(){return{
  seq:105,
  settings:{hidePrices:true,shop:"Watchie Station",tagline:"Timepieces, wrapped with love",tgPhone:"096 267 5230",tgUser:"",rate:4000,promo:"Free delivery to all 25 provinces · Complimentary gift wrap",promoKm:"ដឹកហ្វ្រីទូទាំង ២៥ ខេត្ត-ក្រុង · ខ្ចប់កាដូហ្វ្រី",feePP:0,feeProv:0,freeOver:30,tiktok:"https://www.tiktok.com/@watchiestation",instagram:"https://www.instagram.com/watchie_station/",facebook:"https://www.facebook.com/",khqr:"khqr.jpg",bank:"ABA Bank",accName:"KIMHOR VAT",accNo:"KHR 002 251 661 · USD 002 251 613"},
  promos:[{id:"pr1",on:true,img:"",bg:"#111111",titleKm:"នាឡិកាគ្រប់គ្រឿង ខ្ចប់កាដូឥតគិតថ្លៃ",title:"Timeless pieces, beautifully wrapped",textKm:"ដឹកជញ្ជូនឥតគិតថ្លៃទូទាំង ២៥ ខេត្ត-ក្រុង",text:"Complimentary gift wrapping and free delivery nationwide",btnKm:"មើលនាឡិកា",btn:"Discover",link:"#shop",start:"",end:""},
@@ -58,7 +50,6 @@ function seed0(){return{
   {id:"p7",sup:"1688 gift supplies",date:day(140),st:"recv",ship:5,items:[{c:"W008",v:"Black",q:12,cost:5.2}]}]}}
 function load(){let S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(!S||!S.products||!S.settings)S=seed();
-  if(LIVE&&!S.liveClean){cleanSample(S);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
   const st=S.settings;/* bring older saved data up to the shop's real ABA KHQR */
   if(!st.khqr&&!st.khqrOff)st.khqr="khqr.jpg";
   if(!st.accNo||st.accNo==="000 000 000"){st.bank="ABA Bank";st.accName="KIMHOR VAT";st.accNo="KHR 002 251 661 · USD 002 251 613"}
@@ -118,5 +109,5 @@ const WEBDEF={secs:SECS.map(k=>({k,on:k!=="hero"&&k!=="countdown"})),newN:8,topN
 function web(S){const w=Object.assign({},WEBDEF,(S&&S.settings&&S.settings.web)||{});
   const have=(w.secs||[]).filter(x=>SECS.includes(x.k));SECS.forEach(k=>{if(!have.some(x=>x.k===k))have.push({k,on:WEBDEF.secs.find(x=>x.k===k).on})});w.secs=have;
   w.quote=Object.assign({},WEBDEF.quote,w.quote||{});if(/^Time is the most precious gift/.test(w.quote.t||""))w.quote.t=WEBDEF.quote.t;if(/^ពេលវេលា គឺជាកាដូ/.test(w.quote.tKm||""))w.quote.tKm=WEBDEF.quote.tKm;w.cd=Object.assign({},WEBDEF.cd,w.cd||{});delete w.reviews;return w}
-window.WS={LIVE,SECS,web,LOGO,BADGES,badgeKey,badge,soldMap,topCodes,KEY,seed,load,save,esc,usd,khr,day,tgLink,watch,pimg,photos,vph,aimg,ICONS,shrink};
+window.WS={SECS,web,LOGO,BADGES,badgeKey,badge,soldMap,topCodes,KEY,seed,load,save,esc,usd,khr,day,tgLink,watch,pimg,photos,vph,aimg,ICONS,shrink};
 })();
