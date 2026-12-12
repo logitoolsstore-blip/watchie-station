@@ -89,6 +89,7 @@ function watch(v,shape){const nm=esc(v[0]),cs=v[2],dl=v[3],st=v[4];const h=light
   return `<svg viewBox="0 0 200 200" role="img" aria-label="${nm}"><ellipse cx="104" cy="197" rx="44" ry="3" fill="#000" opacity=".08"/><path d="M78 56 L82 6 H118 L122 56Z" fill="${st}"/><path d="M78 144 L82 194 H118 L122 144Z" fill="${st}"/>${links}<rect x="146" y="94" width="8" height="12" rx="2" fill="${cs}"/>${face}${t}<ellipse cx="86" cy="80" rx="22" ry="10" fill="#fff" opacity=".12" transform="rotate(-30 86 80)"/></svg>`}
 const photos=p=>(p.photos&&p.photos.length?p.photos:(p.photo?[p.photo]:[])).filter(Boolean);
 const vph=v=>(v&&Array.isArray(v[5])?v[5]:[]).filter(Boolean);
+const firstPh=p=>p?(vph(p.v[0])[0]||photos(p)[0]||p.v.map(vph).flat()[0]||""):"";
 function pimg(p,vi=0){const f=vph(p.v[vi])[0]||photos(p)[0]||p.v.map(vph).flat()[0];return f?`<img src="${esc(f)}" loading="lazy" alt="${esc(p.n)}" style="width:100%;height:100%;object-fit:cover">`:watch(p.v[vi]||p.v[0],p.shape)}
 const ICONS={
  box:`<svg viewBox="0 0 64 64"><rect x="10" y="26" width="44" height="30" rx="3" fill="#1a1a1a"/><rect x="7" y="18" width="50" height="10" rx="2" fill="#2b2b2b"/><rect x="29" y="18" width="6" height="38" fill="#e8a0b4"/><path d="M32 18c-6-10-16-6-10 0zM32 18c6-10 16-6 10 0z" fill="#e8a0b4"/></svg>`,
@@ -175,11 +176,22 @@ const LOGO="<svg class=\"wslogo\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xli
 /* website layout and content, edited in the back office: Settings > Website & promotions */
 const SECS=["promo","countdown","hero","new","top","shop","quote","how","chan","del"];
 const WEBDEF={secs:SECS.map(k=>({k,on:k!=="hero"&&k!=="countdown"})),newN:8,topN:6,
-  heroT:"",heroTKm:"",heroS:"",heroSKm:"",heroB:"",heroBKm:"",
+  heroT:"",heroTKm:"",heroS:"",heroSKm:"",heroB:"",heroBKm:"",heroImg:"",heroP:"",heroLink:"#shop",heroBg:"",heroLay:"side",sugN:8,
+  col:{top:"",head:""},
   quote:{t:"We wrap gifts with love.",tKm:"យើងខ្ចប់កាដូ ដោយក្តីស្រលាញ់។",by:"Watchie Station"},
   cd:{end:"",t:"The offer closes in",tKm:"ប្រូម៉ូសិនបញ្ចប់ក្នុង",link:"#shop"}};
 function web(S){const w=Object.assign({},WEBDEF,(S&&S.settings&&S.settings.web)||{});
   const have=(w.secs||[]).filter(x=>SECS.includes(x.k));SECS.forEach(k=>{if(!have.some(x=>x.k===k))have.push({k,on:WEBDEF.secs.find(x=>x.k===k).on})});w.secs=have;
-  w.quote=Object.assign({},WEBDEF.quote,w.quote||{});if(/^Time is the most precious gift/.test(w.quote.t||""))w.quote.t=WEBDEF.quote.t;if(/^ពេលវេលា គឺជាកាដូ/.test(w.quote.tKm||""))w.quote.tKm=WEBDEF.quote.tKm;w.cd=Object.assign({},WEBDEF.cd,w.cd||{});delete w.reviews;return w}
-window.WS={cleanSample,watchColors,SPEC,POED,specRows,LIVE,SECS,web,LOGO,BADGES,badgeKey,badge,soldMap,topCodes,KEY,seed,load,save,esc,usd,khr,day,tgLink,watch,pimg,photos,vph,aimg,ICONS,shrink};
+  w.quote=Object.assign({},WEBDEF.quote,w.quote||{});if(/^Time is the most precious gift/.test(w.quote.t||""))w.quote.t=WEBDEF.quote.t;if(/^ពេលវេលា គឺជាកាដូ/.test(w.quote.tKm||""))w.quote.tKm=WEBDEF.quote.tKm;w.cd=Object.assign({},WEBDEF.cd,w.cd||{});w.col=Object.assign({},WEBDEF.col,w.col||{});delete w.reviews;return w}
+/* colours picked in the back office: keep text readable on whatever colour is chosen */
+function rgb(h){h=String(h||"").replace("#","");if(h.length===3)h=h.replace(/./g,"$&$&");const n=parseInt(h,16);return isNaN(n)||h.length!==6?null:[n>>16&255,n>>8&255,n&255]}
+function lum(h){const c=rgb(h);if(!c)return 1;const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])}
+function contrast(a,b){const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+function inkOn(bg){return contrast(bg,"#ffffff")>=contrast(bg,"#111111")?"#ffffff":"#111111"}
+function mix(a,b,t){const x=rgb(a),y=rgb(b);if(!x||!y)return a;return"#"+x.map((v,i)=>Math.round(v+(y[i]-v)*t).toString(16).padStart(2,"0")).join("")}
+function hsl(h){const c=rgb(h);if(!c)return null;let[r,g,b]=c.map(v=>v/255);const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let H=0,S2=0;if(mx!==mn){const d=mx-mn;S2=l>.5?d/(2-mx-mn):d/(mx+mn);H=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;H/=6}return[H,S2,l]}
+function hex(H,S2,l){const f=n=>{const k=(n+H*12)%12,a=S2*Math.min(l,1-l);return Math.round((l-a*Math.max(-1,Math.min(k-3,9-k,1)))*255).toString(16).padStart(2,"0")};return"#"+f(0)+f(8)+f(4)}
+/* keep the chosen hue, only make it darker (on white) or lighter (on dark) until it is easy to read */
+function readable(fg,bg,min){min=min||4.5;const x=hsl(fg);if(!x||contrast(fg,bg)>=min)return fg;const up=lum(bg)<.4;let[H,S2,l]=x,c=fg;for(let i=0;i<40&&contrast(c,bg)<min;i++){l=up?Math.min(1,l+.02):Math.max(0,l-.02);c=hex(H,S2>.05?Math.max(S2,.35):0,l)}return c}
+window.WS={cleanSample,inkOn,readable,contrast,watchColors,SPEC,POED,specRows,LIVE,SECS,web,LOGO,BADGES,badgeKey,badge,soldMap,topCodes,KEY,seed,load,save,esc,usd,khr,day,tgLink,watch,pimg,firstPh,photos,vph,aimg,ICONS,shrink};
 })();

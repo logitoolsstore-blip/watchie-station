@@ -40,6 +40,7 @@ async function liftPhotos(S){const jobs=[],one=async(get,set)=>{const v=get();if
   (S.adds||[]).forEach(a=>jobs.push(one(()=>a.photo,x=>a.photo=x)));
   (S.promos||[]).forEach(p=>jobs.push(one(()=>p.img,x=>p.img=x)));
   if(S.settings)jobs.push(one(()=>S.settings.khqr,x=>S.settings.khqr=x));
+  if(S.settings&&S.settings.web)jobs.push(one(()=>S.settings.web.heroImg,x=>S.settings.web.heroImg=x));
   for(let i=0;i<jobs.length;i+=4)await Promise.all(jobs.slice(i,i+4));return S}
 
 /* ---- the public copy the shop reads: no cost prices, staff, buyers or orders ---- */
