@@ -23,8 +23,9 @@ function signOut(){const s=sess;sess=null;try{localStorage.removeItem(SK);localS
 async function myRole(){await fresh();const e=encodeURIComponent(String(sess.email||"").toLowerCase());
   const d=await j(await fetch(URL0+"/rest/v1/staff?select=email,name,role&email=ilike."+e,{headers:H(true)}));return d&&d[0]||null}
 async function getRow(tbl,id,auth){if(auth)await fresh();const d=await j(await fetch(URL0+"/rest/v1/"+tbl+"?select=data,updated_at&id=eq."+id,{headers:H(auth)}));return d&&d[0]||null}
+async function getAt(tbl,id,auth){if(auth)await fresh();const d=await j(await fetch(URL0+"/rest/v1/"+tbl+"?select=updated_at&id=eq."+id,{headers:H(auth)}));return d&&d[0]?d[0].updated_at:null}
 async function putRow(tbl,id,data){await fresh();const h=H(true);h.Prefer="resolution=merge-duplicates,return=representation";
-  const d=await j(await fetch(URL0+"/rest/v1/"+tbl+"?on_conflict=id",{method:"POST",headers:h,body:JSON.stringify({id,data})}));return d&&d[0]||null}
+  const d=await j(await fetch(URL0+"/rest/v1/"+tbl+"?on_conflict=id&select=id,updated_at",{method:"POST",headers:h,body:JSON.stringify({id,data})}));return d&&d[0]||null}
 
 /* ---- photos: data: URLs are uploaded once and replaced by their public link ---- */
 function b64blob(u){const m=/^data:([^;,]+);base64,(.*)$/.exec(u);if(!m)return null;const bin=atob(m[2]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:m[1]})}
@@ -34,14 +35,17 @@ async function upload(u){const b=b64blob(u);if(!b)return u;await fresh();const e
   await j(r);return URL0+"/storage/v1/object/public/photos/"+path}
 const upMap=new Map();
 function swap(o){if(!upMap.size||!o||typeof o!=="object")return;for(const k of Object.keys(o)){const v=o[k];if(typeof v==="string"){if(upMap.has(v))o[k]=upMap.get(v)}else if(v&&typeof v==="object")swap(v)}}
-async function liftPhotos(S){const jobs=[],one=async(get,set)=>{const v=get();if(typeof v==="string"&&v.startsWith("data:image")){try{const u=upMap.get(v)||await upload(v);upMap.set(v,u);set(u)}catch(e){}}};
-  (S.products||[]).forEach(p=>{if(Array.isArray(p.photos))p.photos.forEach((f,i)=>jobs.push(one(()=>p.photos[i],x=>p.photos[i]=x)));jobs.push(one(()=>p.photo,x=>p.photo=x));
-    (p.v||[]).forEach(v=>{if(Array.isArray(v[5]))v[5].forEach((f,i)=>jobs.push(one(()=>v[5][i],x=>v[5][i]=x)))})});
-  (S.adds||[]).forEach(a=>jobs.push(one(()=>a.photo,x=>a.photo=x)));
-  (S.promos||[]).forEach(p=>jobs.push(one(()=>p.img,x=>p.img=x)));
-  if(S.settings)jobs.push(one(()=>S.settings.khqr,x=>S.settings.khqr=x));
-  if(S.settings&&S.settings.web)jobs.push(one(()=>S.settings.web.heroImg,x=>S.settings.web.heroImg=x));
-  for(let i=0;i<jobs.length;i+=4)await Promise.all(jobs.slice(i,i+4));return S}
+let photoErr="";
+async function liftPhotos(S,prog){const jobs=[],one=(get,set)=>{const v=get();if(typeof v==="string"&&v.startsWith("data:image"))jobs.push(async()=>{try{const u=upMap.get(v)||await upload(v);upMap.set(v,u);set(u)}catch(e){photoErr=e.message||"upload failed"}})};
+  photoErr="";
+  (S.products||[]).forEach(p=>{if(Array.isArray(p.photos))p.photos.forEach((f,i)=>one(()=>p.photos[i],x=>p.photos[i]=x));one(()=>p.photo,x=>p.photo=x);
+    (p.v||[]).forEach(v=>{if(Array.isArray(v[5]))v[5].forEach((f,i)=>one(()=>v[5][i],x=>v[5][i]=x))})});
+  (S.adds||[]).forEach(a=>one(()=>a.photo,x=>a.photo=x));
+  (S.promos||[]).forEach(p=>one(()=>p.img,x=>p.img=x));
+  if(S.settings)one(()=>S.settings.khqr,x=>S.settings.khqr=x);
+  if(S.settings&&S.settings.web)one(()=>S.settings.web.heroImg,x=>S.settings.web.heroImg=x);
+  let done=0;const tot=jobs.length;if(prog&&tot)prog(0,tot);
+  for(let i=0;i<tot;i+=3){await Promise.all(jobs.slice(i,i+3).map(f=>f()));done=Math.min(tot,i+3);if(prog)prog(done,tot)}return S}
 
 /* ---- the public copy the shop reads: no cost prices, staff, buyers or orders ---- */
 function pub(S){const c=JSON.parse(JSON.stringify(S));return{settings:c.settings,promos:c.promos||[],adds:c.adds||[],
@@ -68,22 +72,31 @@ function merge(base,mine,theirs){if(!base)return mine;const out={};const keys=ne
 function setBase(S){try{localStorage.setItem(BK,JSON.stringify(S))}catch(e){}}
 function getBase(){try{return JSON.parse(localStorage.getItem(BK))}catch(e){return null}}
 
-let pushT=null,pushing=null,dirty=false,lastAt=localStorage.getItem("ws-cloud-at")||"",onStatus=()=>{},getS=null,setS=null;
+const PK="ws-cloud-pending",pend=v=>{try{v?localStorage.setItem(PK,"1"):localStorage.removeItem(PK)}catch(e){}},isPend=()=>{try{return localStorage.getItem(PK)==="1"}catch(e){return false}};
+let lastOk=0,lastErr="",pushT=null,pushing=null,dirty=false,lastAt=localStorage.getItem("ws-cloud-at")||"",onStatus=()=>{},getS=null,setS=null;
 const status=s=>{try{onStatus(s)}catch(e){}};
-function queue(){if(!on||!sess)return;dirty=true;status("saving");clearTimeout(pushT);pushT=setTimeout(push,1200)}
+function queue(){if(!on)return;pend(1);if(!sess){dirty=true;status("error:signed out");return}dirty=true;status("saving");clearTimeout(pushT);pushT=setTimeout(push,1200)}
 async function push(){if(pushing){await pushing;if(!dirty)return}pushing=(async()=>{try{
-  dirty=false;let S=JSON.parse(JSON.stringify(getS()));await liftPhotos(S);const snap=JSON.parse(JSON.stringify(S));
-  const remote=await getRow("office","main",true);
+  dirty=false;let S=JSON.parse(JSON.stringify(getS()));await liftPhotos(S,(d,t)=>status("saving:photos "+d+"/"+t));const snap=JSON.parse(JSON.stringify(S));
+  status("saving:data");const rAt=await getAt("office","main",true);const remote=rAt&&rAt!==lastAt?await getRow("office","main",true):null;
   let merged=false;if(remote&&remote.updated_at!==lastAt){S=merge(getBase(),S,remote.data);merged=true}
   const row=await putRow("office","main",S);await putRow("shop","public",pub(S));
   lastAt=row&&row.updated_at||"";try{localStorage.setItem("ws-cloud-at",lastAt)}catch(e){}
-  setBase(S);const live=getS();swap(live);if(merged)setS(dirty?merge(snap,live,S):S,true);else setS(live,false);status(dirty?"saving":"saved")}catch(e){dirty=true;status("error:"+e.message);clearTimeout(pushT);pushT=setTimeout(push,15000)}finally{pushing=null}})();return pushing}
-async function pull(force){if(!on||!sess||dirty||pushing)return false;try{const r=await getRow("office","main",true);if(!r){return null}
+  setBase(S);const live=getS();swap(live);if(merged)setS(dirty?merge(snap,live,S):S,true);else setS(live,false);lastOk=Date.now();lastErr="";if(!dirty)pend(0);if(photoErr&&!dirty)status("error:photo "+photoErr);else status(dirty?"saving":"saved")}catch(e){lastErr=e.message;dirty=true;status("error:"+e.message);clearTimeout(pushT);pushT=setTimeout(push,15000)}finally{pushing=null}})();return pushing}
+async function pull(force){if(!on||!sess||dirty||pushing)return false;if(isPend()){queue();return false}try{const r=await getRow("office","main",true);if(!r){return null}
   if(!force&&r.updated_at===lastAt)return false;lastAt=r.updated_at;try{localStorage.setItem("ws-cloud-at",lastAt)}catch(e){}setBase(r.data);setS(r.data,true);return true}catch(e){status("error:"+e.message);return false}}
 /* first sign-in: if the online office is still empty, upload what is on this device */
 async function start(){const r=await getRow("office","main",true);
   if(!r){const S=getS();if(window.WS&&WS.cleanSample&&!S.liveClean)WS.cleanSample(S);/* never upload the demo watches and orders */await liftPhotos(S);swap(S);const row=await putRow("office","main",S);await putRow("shop","public",pub(S));lastAt=row&&row.updated_at||"";setBase(S);setS(S,true);return"uploaded"}
+  const local0=getS(),base0=getBase(),seen=!!localStorage.getItem("ws-cloud-at"),strip=x=>JSON.stringify({p:x&&x.products,s:x&&x.settings,a:x&&x.adds,m:x&&x.promos});
+  const changed=seen&&local0&&(local0.products||[]).length&&strip(local0)!==strip(base0||r.data);
+  if(isPend()||changed){/* edits made on this device that never reached the database: combine them with the online copy and send */
+    const base=base0||r.data,local=local0;const M=merge(base,local,r.data);lastAt=r.updated_at;setBase(r.data);setS(M,true);queue();return"merged"}
   lastAt=r.updated_at;try{localStorage.setItem("ws-cloud-at",lastAt)}catch(e){}setBase(r.data);setS(r.data,true);return"loaded"}
+/* the Publish button: send everything now and confirm the shop record changed */
+async function publish(){if(!on)throw new Error("offline mode");if(!sess)throw new Error("signed out");clearTimeout(pushT);dirty=true;await push();if(dirty)throw new Error(lastErr||"not saved");
+  const at=await getAt("shop","public",false);return{at,photoErr}}
+function info(){return{on,signedIn:!!sess,dirty,pushing:!!pushing,lastOk,lastErr,photoErr}}
 function bind(get,set,st){getS=get;setS=set;if(st)onStatus=st}
 
 /* the shop: fetch the public record before the page draws (falls back to the last copy on this device) */
@@ -93,6 +106,6 @@ function shopReady(cb){if(!on){cb();return}let done=false;const go=()=>{if(!done
       ["settings","promos","adds","products"].forEach(k=>{if(d[k]!==undefined)S[k]=d[k]});S.sold30=d.sold30||{};S.cloud=true;S.liveClean=true;WS.save(S)}})
     .catch(()=>{}).finally(()=>{clearTimeout(tm);go()})}
 
-window.WS_CLOUD_API={on,signIn,signOut,myRole,queue,push,pull,start,bind,shopReady,merge,pub,
+window.WS_CLOUD_API={publish,info,on,signIn,signOut,myRole,queue,push,pull,start,bind,shopReady,merge,pub,
   get session(){return sess},get email(){return sess&&sess.email||""},get busy(){return dirty||!!pushing}};
 })();
