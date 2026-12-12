@@ -30,7 +30,7 @@ async function putRow(tbl,id,data){await fresh();const h=H(true);h.Prefer="resol
 function b64blob(u){const m=/^data:([^;,]+);base64,(.*)$/.exec(u);if(!m)return null;const bin=atob(m[2]),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:m[1]})}
 async function upload(u){const b=b64blob(u);if(!b)return u;await fresh();const ext=b.type==="image/webp"?"webp":b.type==="image/png"?"png":"jpg";
   const path="p/"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)+"."+ext;
-  const r=await fetch(URL0+"/storage/v1/object/photos/"+path,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+sess.access_token,"Content-Type":b.type,"x-upsert":"true","cache-control":"31536000"},body:b});
+  const r=await fetch(URL0+"/storage/v1/object/photos/"+path,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+sess.access_token,"Content-Type":b.type,"cache-control":"31536000"},body:b});
   await j(r);return URL0+"/storage/v1/object/public/photos/"+path}
 const upMap=new Map();
 function swap(o){if(!upMap.size||!o||typeof o!=="object")return;for(const k of Object.keys(o)){const v=o[k];if(typeof v==="string"){if(upMap.has(v))o[k]=upMap.get(v)}else if(v&&typeof v==="object")swap(v)}}
