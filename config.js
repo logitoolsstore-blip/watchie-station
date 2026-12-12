@@ -6,4 +6,3 @@ window.WS_CLOUD={
   url:"https://ycgxxzctcdwgrsfbkoau.supabase.co",
   anon:"sb_publishable_5zD0FcYbLvcR4hdsqmoxng_ew-LvYIY"
 };
-// v2
