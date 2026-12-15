@@ -179,10 +179,12 @@ const WEBDEF={secs:SECS.map(k=>({k,on:k!=="hero"&&k!=="countdown"})),newN:8,topN
   heroT:"",heroTKm:"",heroS:"",heroSKm:"",heroB:"",heroBKm:"",heroImg:"",heroP:"",heroLink:"#shop",heroBg:"",heroLay:"side",sugN:8,
   col:{top:"",head:""},
   quote:{t:"We wrap gifts with love.",tKm:"យើងខ្ចប់កាដូ ដោយក្តីស្រលាញ់។",by:"Watchie Station"},
-  cd:{end:"",t:"The offer closes in",tKm:"ប្រូម៉ូសិនបញ្ចប់ក្នុង",link:"#shop"}};
+  cd:{end:"",t:"The offer closes in",tKm:"ប្រូម៉ូសិនបញ្ចប់ក្នុង",link:"#shop"},
+  /* Christmas mode: switched on and off in the back office (Website > Christmas) */
+  xmas:{on:false,snow:true,gift:true,t:"",tKm:"",s:"",sKm:"",bar:"",barKm:""}};
 function web(S){const w=Object.assign({},WEBDEF,(S&&S.settings&&S.settings.web)||{});
   const have=(w.secs||[]).filter(x=>SECS.includes(x.k));SECS.forEach(k=>{if(!have.some(x=>x.k===k))have.push({k,on:WEBDEF.secs.find(x=>x.k===k).on})});w.secs=have;
-  w.quote=Object.assign({},WEBDEF.quote,w.quote||{});if(/^Time is the most precious gift/.test(w.quote.t||""))w.quote.t=WEBDEF.quote.t;if(/^ពេលវេលា គឺជាកាដូ/.test(w.quote.tKm||""))w.quote.tKm=WEBDEF.quote.tKm;w.cd=Object.assign({},WEBDEF.cd,w.cd||{});w.col=Object.assign({},WEBDEF.col,w.col||{});delete w.reviews;return w}
+  w.quote=Object.assign({},WEBDEF.quote,w.quote||{});if(/^Time is the most precious gift/.test(w.quote.t||""))w.quote.t=WEBDEF.quote.t;if(/^ពេលវេលា គឺជាកាដូ/.test(w.quote.tKm||""))w.quote.tKm=WEBDEF.quote.tKm;w.cd=Object.assign({},WEBDEF.cd,w.cd||{});w.col=Object.assign({},WEBDEF.col,w.col||{});w.xmas=Object.assign({},WEBDEF.xmas,w.xmas||{});delete w.reviews;return w}
 /* colours picked in the back office: keep text readable on whatever colour is chosen */
 function rgb(h){h=String(h||"").replace("#","");if(h.length===3)h=h.replace(/./g,"$&$&");const n=parseInt(h,16);return isNaN(n)||h.length!==6?null:[n>>16&255,n>>8&255,n&255]}
 function lum(h){const c=rgb(h);if(!c)return 1;const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(c[0])+.7152*f(c[1])+.0722*f(c[2])}
